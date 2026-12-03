@@ -164,6 +164,12 @@ P"Ybmmd"   \`Mbmmd' .JMML.   \`Moo9^Yo..JMML.  .JMML..JMML  JMML  JMML.    .JMMm
 
   projects: [
     {
+      name: "Serafim_Lupan-Erasmus",
+      url: "https://serafimlupan.github.io/Serafim_Lupan-Erasmus/",
+      date: "11.10.2026 - 03.12.2026",
+      description: "Interactive Linux CLI/Terminal personal portfolio built for the Erasmus+ selection. Showcases skills in Cybersecurity, Web Development, and Automation, along with academic records, CTF achievements, and software projects. "
+    },
+    {
       name: "history-website",
       url: "https://istorie.serafimlupan.com",
       date: "11.06.2026 - 27.11.2026",
