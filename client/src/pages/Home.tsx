@@ -676,7 +676,7 @@ export default function Home() {
               <a href="https://serafimlupan.com">serafimlupan.com</a>)
             </p>
             <p className="mt-2 font-mono text-xs opacity-50">
-              System.Version: 1.11.0
+              System.Version: 1.12.0
             </p>
           </div>
         </div>
