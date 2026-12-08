@@ -93,6 +93,60 @@ Structure
 
 const BLOG_POSTS: BlogPost[] = [
   {
+    id: "15",
+    title: "Installing BlackArch (Slim) on VirtualBox: ~8 Hours of Debugging Calamares, pacman Conflicts, and Xfce",
+    date: "2026-12-04 2:45 PM",
+    category: "Linux & Pentesting",
+    summary: "A clean install of BlackArch (Slim) on VirtualBox with Xfce and LightDM took around 8 hours across two days, resolving deprecated [community] repo issues, Calamares job 19 failures, glibc and openjdk/python conflicts, mirror timeouts, and session startup checks.",
+    content: `
+# Installing BlackArch (Slim) on VirtualBox: ~8 Hours of Debugging Calamares, \`pacman\` Conflicts, and Xfce
+
+Between December 3 and December 4, 2026, I set up a clean installation of BlackArch (Slim) from scratch on a VirtualBox virtual machine, updated the entire system, and configured a working desktop environment with Xfce and LightDM. The whole process took around 8 hours—roughly 5 hours on the first day and 3 hours on the second—largely because booting an older ISO on a rolling-release distribution like Arch/BlackArch immediately creates mismatches between the packaged image, upstream repositories, and current library versions.
+
+---
+
+## Context and Goal
+
+On paper, the objective was straightforward: deploy a fresh BlackArch Slim VM in VirtualBox, run a full system upgrade, and switch from Fluxbox to Xfce with LightDM so the environment would be ready for daily work. In practice, every stage—from the Calamares installer to \`pacman -Syu\` and launching GUI applications inside the desktop session—surfaced a distinct bottleneck.
+
+---
+
+## 1. Calamares and Installation Blockers
+
+Right out of the gate, Calamares failed during initial update preparation with \`pacman exit code 1\`.
+
+* **Deprecated \`[community]\` Repository (\`404\` on \`community.db\`):** Package synchronization failed because \`[community]\` had been dropped upstream from Arch Linux, yet remained enabled in \`/etc/pacman.conf\` on the older ISO image. I removed the \`[community]\` block from \`/etc/pacman.conf\` using \`sed\`, updated \`archlinux-keyring\` and \`blackarch-keyring\`, and ran \`pacman-key --populate\`.
+* **Failure at the \`packages\` Stage (Job 19 of 36):** Even after patching the live environment, Calamares failed at the \`packages\` job because it unpacked \`airootfs.sfs\` (which still contained the original \`pacman.conf\`) and ran \`pacman -Sy\` inside the target root. I removed the \`packages\` entry from \`/etc/calamares/settings.conf\`, ran the installer via \`sudo calamares -d\`, and deferred repairing \`pacman.conf\` and performing the full upgrade until the first boot into the installed system.
+* **Automating Pre-Calamares Prep (\`prep-calamares.sh\`):** To avoid repeating the same manual fixes on clean installs, I bundled the network check, \`pacman.conf\` cleanup, keyring refresh, and \`packages\` module removal into an executable \`prep-calamares.sh\` script.
+
+---
+
+## 2. Full System Upgrade (\`pacman -Syu\`) and Cascading Package Conflicts
+
+Once inside the installed system, attempting to install individual new packages triggered shared-library mismatches—such as \`GLIBC_2.38 not found\` (\`libm.so.6\` / \`libc.so.6\`) when installing \`fastfetch-2.72.0-1\` against older base packages from the ISO. Switching to a full system upgrade (\`sudo pacman -Syu --noconfirm\`) resolved the partial-upgrade trap, but surfaced a chain of dependency and file conflicts:
+
+* **Java Conflicts (\`jdk-openjdk\` vs. \`jre-openjdk\` and Java 11 / 20):** The upgrade halted on conflicts between \`jdk-openjdk\` and \`jre-openjdk\` (and subsequently Java 11 packages), as \`--noconfirm\` defaulted to \"No\" when prompted to remove conflicting packages. I inspected the installed variants with \`pacman -Qs openjdk\` and force-removed the conflicting packages (\`jre-openjdk\`, \`jre-openjdk-headless\`, \`jdk-openjdk\`, followed by \`jre11-openjdk\` and \`jre11-openjdk-headless\`) using \`sudo pacman -Rdd --noconfirm ...\`.
+* **\`python-uvicorn\` / \`python-typing-extensions\` Dependency Conflict:** The transaction failed because \`python-uvicorn\` depended on the legacy package name \`python-typing-extensions\`, while the repositories provided \`python-typing_extensions\` (with an underscore). Removing the outdated package with \`sudo pacman -Rdd --noconfirm python-uvicorn\` unblocked dependency resolution.
+* **Mirror Download Timeout (\`mirror.rackspace.com\` on \`gtest-1.18.0-1\`):** Package retrieval stalled at \`532/1695\` due to a port 80 timeout. Because already-downloaded packages remained in the local cache, re-running \`sudo pacman -Syu --noconfirm\` resumed cleanly from the remaining queue (with the option to prioritize faster/reliable mirrors in \`/etc/pacman.d/mirrorlist\` if timeouts recurred).
+* **File Ownership Conflict at Verification (\`1695/1695\`):** At the end of transaction checks, \`python-ldapdomaindump\` reported that \`/usr/bin/ldapdomaindump\`, \`/usr/bin/ldd2bloodhound\`, and \`/usr/bin/ldd2pretty\` already existed on disk, owned by the legacy \`ldapdomaindump\` package. Removing \`ldapdomaindump\` via \`sudo pacman -Rdd --noconfirm ldapdomaindump\`, re-running \`sudo pacman -Syu --noconfirm\` against the cached packages, and rebooting (\`sudo reboot\`) completed the upgrade cleanly.
+
+---
+
+## 3. Xfce, LightDM, and Session Application Checks
+
+Moving from Fluxbox to Xfce and LightDM introduced two classic setup pitfalls:
+
+* **Group Selection and Missing \`lightdm.service\`:** Typing \`all\` at \`pacman\`\'s \`Enter a selection (default=all):\` prompt threw an error because it expects numeric indices or an empty \`Enter\` for the default selection. Attempting to enable \`lightdm.service\` before installing the package also returned \`Unit lightdm.service does not exist\`. Installing \`lightdm\` and \`lightdm-gtk-greeter\` explicitly and running \`sudo systemctl enable lightdm && sudo systemctl start lightdm\` brought up the display manager.
+* **Diagnosing GUI Apps and Browsers Failing to Launch:** When a browser or GUI application fails silently inside the session, the baseline checks are verifying \`DISPLAY\`, \`XDG_SESSION_TYPE\`, and \`DBUS_SESSION_BUS_ADDRESS\`, confirming IP/DNS connectivity, and launching the binary directly from a terminal (including \`dbus-run-session -- <browser>\`) to capture exact \`stdout\`/\`stderr\` errors.
+
+---
+
+## Key Takeaways After ~8 Hours
+
+When installing a rolling-release distribution from an older snapshot, most of the time is not spent on exotic tuning—it goes into aligning repository definitions, clearing stale packages inherited from the ISO, and stepping through large upgrade transactions until \`pacman -Syu\` finishes cleanly. Once the full upgrade completes and the system reboots onto the updated kernel and \`glibc\`, setting up Xfce, LightDM, and session diagnostics becomes straightforward.
+`
+  },
+  {
     id: "14",
     title: "My progress in CYBERSECURITY",
     date: "2026-11-21 11:30 AM",
