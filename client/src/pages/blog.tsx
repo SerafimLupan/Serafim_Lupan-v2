@@ -60,13 +60,17 @@ export type BlogCategory =
   | "CTF & Competitions"
   | "Networking & Forensics"
   | "Tools & Resources"
-  | "Learning Journey";
+  | "Learning Journey"
+  | "Linux & Pentesting"
+  | "Web Security & Development";
 
 const CATEGORIES: BlogCategory[] = [
   "CTF & Competitions",
   "Networking & Forensics",
   "Tools & Resources",
   "Learning Journey",
+  "Linux & Pentesting",
+  "Web Security & Development",
 ];
 
 interface BlogPost {
@@ -92,6 +96,49 @@ Structure
 */
 
 const BLOG_POSTS: BlogPost[] = [
+  {
+    id: "16",
+    title: "Hardening My Portfolio Site and Adding New Features to /blog",
+    date: "2026-12-08",
+    category: "Web Security & Development",
+    summary: "Implemented HSTS and anti-clickjacking headers in vercel.json, scrubbed sensitive .env.local history via git-filter-repo, added client-side anti-spam controls on the contact form, and shipped new features and structure updates on /blog.",
+    content: `
+# Hardening My Portfolio Site and Adding New Features to /blog
+
+After getting the core portfolio site and blog live, the next step was tightening security on the deployment and expanding \`/blog\` so technical write-ups are easier to browse, filter, and read. Rather than treating security and content structure as afterthoughts, I paired header and repository hardening with practical improvements directly on \`/blog\`.
+
+---
+
+## Context and Goal
+
+A personal cybersecurity and engineering site loses credibility fast if security headers are missing, secrets sit in Git history, or blog posts feel like an unorganized wall of text. The goal for this round was twofold:
+
+* **Security hardening:** Lock down transport and framing headers in \`vercel.json\`, add basic anti-spam controls on the contact form, and clean sensitive history out of the Git repository (\`git-filter-repo\`).
+* **New \`/blog\` features:** Make \`/blog\` more structured and usable for technical posts—adding filtering/organization, cleaner metadata, and a more readable layout for multi-part engineering and security write-ups.
+
+---
+
+## 1. Security Improvements on the Site
+
+* **HTTP Strict Transport Security (HSTS) and Framing Protection:** Configured \`vercel.json\` headers so browsers enforce HTTPS (\`Strict-Transport-Security\`) and block framing (\`frame-ancestors 'none'\` / anti-clickjacking), then verified responses across the domain and redirects so apex and \`www\` behave consistently.
+* **Scrubbing \`.env.local\` from Git History:** Removed tracked/historical \`.env.local\` entries across the commit history using \`git-filter-repo\` and verified the repository state so sensitive local environment variables never linger in past commits.
+* **Contact Form Anti-Spam Controls:** Added client-side friction (such as a cooldown timer and honeypot check) on the contact form to cut down casual automated submissions while keeping legitimate messages straightforward.
+
+---
+
+## 2. New Features and Structure on \`/blog\`
+
+* **Better Post Organization and Filtering:** Added category/tag filtering and clearer metadata (\`title\`, \`date\`, \`category\`, \`summary\`) so readers can jump straight to topics like Linux/pentesting, web security, or development instead of scrolling through everything blindly.
+* **More Readable Technical Layout:** Structured articles around clear sections, code/command blocks, and scannable summaries so long debugging logs and write-ups stay easy to follow on both desktop and mobile.
+* **Versioned Releases with Git Tags:** Tagged the release state in Git (such as \`v1.12.1\`) to keep deployment milestones clear and traceable alongside changes on the site and \`/blog\`.
+
+---
+
+## Key Takeaways
+
+Security hardening on a static/frontend deployment is mostly about getting the basics right—headers, redirect behavior, clean Git history, and sensible form guards—while \`/blog\` works best when navigation and formatting get out of the way of the technical details. Pairing both in a single release keeps the codebase clean and gives new write-ups a proper home.    
+`
+  },
   {
     id: "15",
     title: "Installing BlackArch (Slim) on VirtualBox: ~8 Hours of Debugging Calamares, pacman Conflicts, and Xfce",
