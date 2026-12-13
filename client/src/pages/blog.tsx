@@ -97,6 +97,59 @@ Structure
 
 const BLOG_POSTS: BlogPost[] = [
   {
+    id: "17",
+    title: "SecurITy Challenge - VianuCTF 2026 Qualifiers: #72 Overall with 12/21 Solves",
+    date: "2026-12-13",
+    category: "CTF & Competitions",
+    summary: "Competed as Tirasp0l in SecurITy Challenge - VianuCTF 2026 Qualifiers (Dec 12-13, 2026), placing #72 overall in Juniors (under 19) with 1180 points, 12/21 challenges solved across Reverse Engineering, Forensics, Crypto, Web, OSINT, and Misc, and 15% accuracy.",
+    content: `
+# SecurITy Challenge - VianuCTF 2026 Qualifiers: #72 Overall with 12/21 Solves
+
+Competed under the handle **Tirasp0l** in **SecurITy Challenge - VianuCTF 2026 Qualifiers** (held December 12–13, 2026, from Saturday 10:00 AM to Sunday 1:00 PM), finishing **#72 overall** out of 469 participants (282 with a positive score) in the **Juniors (under 19)** category with **1180 points**, **12 / 21 tasks solved**, **15% accuracy**, and weight **35.592**.
+
+---
+
+## Event Overview and Leaderboard Snapshot
+
+Organized by the \"Tudor Vianu\" National College of Computer Science in Bucharest and the Vianu Cybersecurity Club under the UNbreakable Romania umbrella, the Jeopardy-style qualifiers featured 21 tasks across 7 categories, with the top 30 players per category qualifying for the finals.
+
+* **My Result:** Rank #72, 1180 points, 12/21 tasks solved, 15% accuracy, 35.592 weight, Juniors (under 19)
+* **Event Scale:** 469 total participants, 282 with positive score, 21 tasks, 7 categories
+* **Most Popular Category:** Reverse Engineering (713 solves)
+* **Least Popular Category:** OSINT (50 solves)
+* **Most / Least Solved Tasks:** \`Noncesense\` (212 solves) vs. \`session-afterlife\` (5 solves)[cite: 1, 2]
+
+---
+
+## Solved Challenges (12 / 21)
+
+Across the two-day qualifier window, I solved 12 of the 21 challenges spanning Web, OSINT, Reverse Engineering, Misc, Cryptography, and Forensics:
+
+* **8 lei** (Web, Medium, +50 pts)
+* **Geosint** (OSINT, Medium, +385 pts)
+* **imaginary trees** (Reverse Engineering, Easy, +50 pts)
+* **Espresso** (Reverse Engineering, Medium, +50 pts)
+* **Asterisk** (Misc, Medium, +95 pts)
+* **Better CTF Chair** (Misc / Reverse Engineering, Medium, +50 pts)
+* **Nexthop** (Reverse Engineering, Hard, +50 pts)
+* **Not So Secret Comms** (Cryptography, Medium, +50 pts)
+* **Noncesense** (Cryptography, Easy, +50 pts)
+* **Here** (Forensics, Easy, +100 pts)
+* **Volatile** (Forensics, Easy, +200 pts)
+* **MaxMotor** (Reverse Engineering, Hard, +50 pts)[cite: 1, 2]
+
+---
+
+## Unsolved Challenges and Takeaways
+
+Several higher-point Web, Pwn, and Misc challenges remained unsolved—including \`Doomscroller's paradise\` (Web, Easy, +80 pts), \`blackbox\` (Pwn, Hard, +375 pts), \`underworld\` (Pwn, Hard, +465 pts), \`2001\` (Misc, Medium, +65 pts), \`handle with care\` (Pwn, Hard, +50 pts), \`PercentVault\` (Web, Hard, +250 pts), \`FlagLMv0.2\` (Misc, Hard, +90 pts), \`session-afterlife\` (Pwn, Insane, +475 pts), and \`Oldbux\` (Pwn, Hard, +420 pts).
+
+* **Broad Category Coverage:** Picking up solves in Reverse Engineering, Forensics, Cryptography, Web, OSINT, and Misc kept points rolling even on lower-value/dynamic tasks.
+* **Precision vs. Trial-and-Error:** A 15% accuracy rate leaves clear room to tighten hypothesis testing and validation before submitting attempts.
+* **Next Focus Areas:** Pushing harder on Pwn and trickier Web/Misc tasks to close the gap toward higher-point solves in future CTFs[cite: 1, 2].
+`
+  },
+  {
     id: "16",
     title: "Hardening My Portfolio Site and Adding New Features to /blog",
     date: "2026-12-08",
