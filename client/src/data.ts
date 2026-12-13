@@ -80,6 +80,16 @@ P"Ybmmd"   \`Mbmmd' .JMML.   \`Moo9^Yo..JMML.  .JMML..JMML  JMML  JMML.    .JMMm
     ],
     achievements: [
       {
+        date: "12.12.2026 - 13.12.2026",
+        title: "72nd Overall at SecurITy Challenge - VianuCTF 2026 Qualifiers",
+        details: "All Categories (International, 469 participants)"
+      },
+      {
+        date: "12.12.2026 - 13.12.2026",
+        title: "39th in Juniors at SecurITy Challenge - VianuCTF 2026 Qualifiers",
+        details: "Juniors Category"
+      },
+      {
         date: "19.11.2026 - 20.11.2026",
         title: "15th World in Romania at DefCamp CTF 2026 final",
         details: "International Level"

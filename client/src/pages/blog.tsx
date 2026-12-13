@@ -99,7 +99,7 @@ const BLOG_POSTS: BlogPost[] = [
   {
     id: "17",
     title: "SecurITy Challenge - VianuCTF 2026 Qualifiers: #72 Overall with 12/21 Solves",
-    date: "2026-12-13",
+    date: "2026-12-13 11:45 PM",
     category: "CTF & Competitions",
     summary: "Competed as Tirasp0l in SecurITy Challenge - VianuCTF 2026 Qualifiers (Dec 12-13, 2026), placing #72 overall in Juniors (under 19) with 1180 points, 12/21 challenges solved across Reverse Engineering, Forensics, Crypto, Web, OSINT, and Misc, and 15% accuracy.",
     content: `
@@ -152,7 +152,7 @@ Several higher-point Web, Pwn, and Misc challenges remained unsolved—including
   {
     id: "16",
     title: "Hardening My Portfolio Site and Adding New Features to /blog",
-    date: "2026-12-08",
+    date: "2026-12-08 11:25 PM",
     category: "Web Security & Development",
     summary: "Implemented HSTS and anti-clickjacking headers in vercel.json, scrubbed sensitive .env.local history via git-filter-repo, added client-side anti-spam controls on the contact form, and shipped new features and structure updates on /blog.",
     content: `
