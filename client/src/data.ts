@@ -60,7 +60,7 @@ P"Ybmmd"   \`Mbmmd' .JMML.   \`Moo9^Yo..JMML.  .JMML..JMML  JMML  JMML.    .JMMm
         period: "09.2020 – 05.2025",
         degree: "Gymnasium Education Certificate",
         specialization: "STEM Disciplines",
-        institution: 'Theoretical High School "Alexei Mateevici", Căușeni, Moldova',
+        institution: 'Theoretical High School "Alexei Mateevici", Căușeni, Republic of Moldova',
         gpa: "8.49 / 10.00",
         details: "Solid foundation in Mathematics, Physics, and Informatics. Active participation in regional robotics and coding competitions."
       },
